@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TechNews — IA, Tecnologia e Inovação</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+
+  <body>
+    <header class="header">
+      <h1 class="logo">Tech<span>News</span></h1>
+
+      <!-- Menu Hambúrguer -->
+      <div class="hamburger" id="hamburgerBtn">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <nav class="menu" id="menuNav">
+        <button id="themeToggle" title="Alternar tema"><i class="fas fa-palette"></i></button>
+        <button id="btnHome" class="active">Início</button>
+        <button data-cat="IA">IA</button>
+        <button data-cat="Programação">Programação</button>
+        <button data-cat="Cybersegurança">Cybersegurança</button>
+        <button data-cat="Gadgets">Gadgets</button>
+        <button data-cat="Reviews">Reviews</button>
+        <button id="btnFavorites"><i class="fas fa-heart"></i> Favoritos</button>
+        <button id="btnAdmin"><i class="fas fa-cog"></i> Admin</button>
+      </nav>
+    </header>
+
+    <section id="heroSection" class="hero hero-animated">
+      <h1>TechNews — O Futuro da Tecnologia</h1>
+      <p class="fade-in">
+        As últimas novidades em IA, programação, cibersegurança, gadgets e
+        reviews.
+      </p>
+    </section>
+
+    <!-- CARROSSEL -->
+    <section id="carousel" class="carousel">
+      <div id="carousel-text"></div>
+    </section>
+
+    <!-- Procurar e Filtros -->
+    <section class="searchBox">
+      <div class="search-container">
+        <input type="text" id="search" placeholder="Pesquisar notícias..." />
+        <div class="filter-controls">
+          <select id="sortBy">
+            <option value="date">Mais Recentes</option>
+            <option value="views">Mais Vistas</option>
+            <option value="title">Título (A-Z)</option>
+          </select>
+          <input type="text" id="tagFilter" placeholder="Filtrar por tag..." />
+        </div>
+      </div>
+    </section>
+
+    <!-- LISTA DE NOTÍCIAS -->
+    <main class="container" id="homeSection">
+      <div id="news-list" class="news-grid"></div>
+    </main>
+
+    <!-- MODAL DE VISUALIZAÇÃO DE NOTÍCIA -->
+    <div id="newsModal" class="modal hidden">
+      <div class="modal-overlay" onclick="closeModal()"></div>
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">
+          <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="modal-body">
+          <div id="modalNewsContent"></div>
+          
+          <!-- Seção de Comentários -->
+          <div class="comments-section" id="commentsSection">
+            <h3>Comentários</h3>
+            <div class="comment-form">
+              <input type="text" id="commentName" placeholder="Seu nome" />
+              <textarea id="commentText" placeholder="Deixe seu comentário..."></textarea>
+              <button id="addComment">Adicionar Comentário</button>
+            </div>
+            <div id="commentsList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEÇÃO DE FAVORITOS -->
+    <section id="favoritesSection" class="hidden">
+      <div class="container">
+        <h2>Notícias Favoritas</h2>
+        <div id="favorites-list" class="news-grid"></div>
+      </div>
+      <button class="backBtn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Voltar</button>
+    </section>
+
+    <!-- PAINEL ADMIN -->
+    <section id="adminSection" class="admin-container hidden">
+      <h2><i class="fas fa-cog"></i> Painel Admin</h2>
+
+      <!-- Dashboard de Estatísticas -->
+      <div class="admin-stats">
+        <div class="stat-card">
+          <i class="fas fa-newspaper"></i>
+          <h3 id="totalNews">0</h3>
+          <p>Total de Notícias</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-eye"></i>
+          <h3 id="totalViews">0</h3>
+          <p>Total de Visualizações</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-heart"></i>
+          <h3 id="totalFavorites">0</h3>
+          <p>Total de Favoritos</p>
+        </div>
+        <div class="stat-card">
+          <i class="fas fa-comments"></i>
+          <h3 id="totalComments">0</h3>
+          <p>Total de Comentários</p>
+        </div>
+      </div>
+
+      <h3>Notícias Mais Populares</h3>
+      <div id="popularNews" class="popular-list"></div>
+
+      <h3 id="formTitle">Adicionar Nova Notícia</h3>
+      <input type="hidden" id="editingId" value="" />
+
+      <input type="text" id="admin-title" placeholder="Título" />
+      <input type="text" id="admin-description" placeholder="Descrição curta" />
+      <textarea id="admin-content" placeholder="Conteúdo completo"></textarea>
+
+      <select id="admin-category">
+        <option value="IA">IA</option>
+        <option value="Programação">Programação</option>
+        <option value="Cybersegurança">Cybersegurança</option>
+        <option value="Gadgets">Gadgets</option>
+        <option value="Reviews">Reviews</option>
+      </select>
+
+      <input type="text" id="admin-image" placeholder="URL da imagem" />
+      <input type="text" id="admin-tags" placeholder="Tags (separadas por vírgula)" />
+      
+      <label>
+        <input type="checkbox" id="admin-featured" />
+        Destaque no carrossel
+      </label>
+
+      <button id="admin-save"><i class="fas fa-save"></i> Salvar</button>
+      <button id="admin-cancel" class="hidden"><i class="fas fa-times"></i> Cancelar Edição</button>
+
+      <h3>Notícias cadastradas</h3>
+      <div id="admin-list"></div>
+
+      <button class="backBtn" onclick="goHome()"><i class="fas fa-arrow-left"></i> Voltar</button>
+    </section>
+
+    <!-- Seletor de Temas -->
+    <div id="themeSelector" class="theme-selector hidden">
+      <h3>Escolha um Tema</h3>
+      <div class="theme-options">
+        <button data-theme="light" class="theme-btn">
+          <i class="fas fa-sun"></i> Claro
+        </button>
+        <button data-theme="dark" class="theme-btn">
+          <i class="fas fa-moon"></i> Escuro
+        </button>
+        <button data-theme="blue" class="theme-btn">
+          <i class="fas fa-water"></i> Azul
+        </button>
+        <button data-theme="green" class="theme-btn">
+          <i class="fas fa-leaf"></i> Verde
+        </button>
+        <button data-theme="purple" class="theme-btn">
+          <i class="fas fa-star"></i> Roxo
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
